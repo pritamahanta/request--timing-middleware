@@ -1,4 +1,5 @@
 import express from "express" 
+import slowMiddleware from "./middlewares/slowMiddleware.js";
 
 const app = express() ;
 const PORT = 3000 ;
@@ -14,4 +15,8 @@ app.get("/health", (req, res) => {
 
 app.listen(PORT, () => {
     console.log(`Server is running on PORT ${PORT}`) ;
+})
+
+app.get("/slow", slowMiddleware, (req, res) => {
+    return res.status(200).json({message : "done"}) ;
 })
