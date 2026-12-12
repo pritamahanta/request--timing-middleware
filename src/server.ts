@@ -12,11 +12,11 @@ app.get("/health", (req, res) => {
     return res.status(200).json({status : "ok"}) ;
 })
 
+app.get("/slow", slowMiddleware, (req, res) => {
+    return res.status(200).json({message : "done"}) ;
+})
+
 
 app.listen(PORT, () => {
     console.log(`Server is running on PORT ${PORT}`) ;
-})
-
-app.get("/slow", slowMiddleware, (req, res) => {
-    return res.status(200).json({message : "done"}) ;
 })
