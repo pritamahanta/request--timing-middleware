@@ -1,6 +1,7 @@
 import express from "express" 
 import slowMiddleware from "./middlewares/slowMiddleware.js";
 import requestLogger from "./middlewares/requestLogger.js";
+import delay from "./middlewares/delayMiddleware.js";
 
 const app = express() ;
 const PORT = 3000 ;
@@ -13,7 +14,7 @@ app.get("/health", (req, res) => {
     return res.status(200).json({status : "ok"}) ;
 })
 
-app.get("/slow", slowMiddleware, (req, res) => {
+app.get("/slow", delay(200), (req, res) => {
     return res.status(200).json({message : "done"}) ;
 })
 
