@@ -7,7 +7,7 @@ export default function requestLogger(req : Request, res : Response, next : Next
 
     res.on("finish", () => {
         const duration = performance.now() - start ;
-        console.log(`${duration.toFixed(2)}`) ;
+        console.log(`${req.method} ${req.originalUrl} ${req.statusCode} ${duration.toFixed(2)}ms`) ;
     })
 
     next() ;

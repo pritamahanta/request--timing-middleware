@@ -5,15 +5,15 @@ import requestLogger from "./middlewares/requestLogger.js";
 const app = express() ;
 const PORT = 3000 ;
 
-
+app.use(requestLogger)
 app.use(express.json()) ;
 
 
-app.get("/health", requestLogger, (req, res) => {
+app.get("/health", (req, res) => {
     return res.status(200).json({status : "ok"}) ;
 })
 
-app.get("/slow", requestLogger, slowMiddleware, (req, res) => {
+app.get("/slow", slowMiddleware, (req, res) => {
     return res.status(200).json({message : "done"}) ;
 })
 
